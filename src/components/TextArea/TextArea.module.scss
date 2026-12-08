@@ -4,7 +4,7 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 8px;
+  gap: $spacing-sm;
   color: $secondary-color;
   font-family: $font-family;
 }
@@ -15,7 +15,7 @@
   min-height: 96px;
   width: 100%;
   align-items: center;
-  gap: 8px;
+  gap: $spacing-sm;
   border: 1px solid $secondary-border;
   border-radius: $border-radius-medium;
   background-color: $secondary-bg;
@@ -33,7 +33,7 @@
     font-size: $font-size-medium;
     line-height: 1.4;
     outline: 0;
-    padding: 12px 14px;
+    padding: $padding-control;
 
     &::placeholder {
       color: $disabled-color;
@@ -50,7 +50,7 @@
   top: 0;
   left: 12px;
   max-width: calc(100% - 24px);
-  padding: 0 4px;
+  padding: $padding-control-label;
   background-color: $secondary-bg;
   color: $disabled-color;
   font-size: $font-size-small;

@@ -1,0 +1,195 @@
+@use "../../styles/_variables" as *;
+
+.fileUpload {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: $spacing-sm;
+  color: $secondary-color;
+  font-family: $font-family;
+}
+
+.uploadZone {
+  position: relative;
+  display: flex;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-2xl;
+  border: 1px dashed $secondary-border;
+  border-radius: $border-radius-large;
+  background-color: $secondary-bg;
+  box-shadow: $shadow-small;
+  cursor: pointer;
+  text-align: center;
+  transition: $transition;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  color: $primary-color;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  transition: $transition;
+}
+
+.title {
+  font-size: $font-size-medium;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.uploadZoneHint {
+  color: $disabled-color;
+  font-size: $font-size-small;
+  line-height: 1.35;
+}
+
+.selectedFiles {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border: 1px solid $secondary-border;
+  border-radius: $border-radius-medium;
+  background-color: $secondary-bg;
+}
+
+.selectedFilesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  font-size: $font-size-small;
+  font-weight: 600;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $primary-color;
+    cursor: pointer;
+    font: inherit;
+
+    &:hover {
+      color: $primary-hover;
+    }
+
+    &:focus-visible {
+      border-radius: $border-radius-small;
+      outline: $focus-outline;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      color: $disabled-color;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.fileList {
+  max-height: 200px;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+    padding: $spacing-sm;
+    border-radius: $border-radius-small;
+    background-color: $secondary-hover;
+    font-size: $font-size-small;
+  }
+}
+
+.fileName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  flex: 0 0 auto;
+  color: $disabled-color;
+}
+
+.fileUpload:not(.disabled):not(.hasError) .uploadZone:hover,
+.isDragging:not(.disabled) .uploadZone {
+  border-color: $primary-color;
+  background-color: $primary-soft;
+  box-shadow: $shadow-medium;
+}
+
+.uploadZone:focus-within {
+  border-color: $primary-color;
+  box-shadow: $focus-ring, $shadow-small;
+}
+
+.hasError {
+  .uploadZone {
+    border-color: $error-border;
+    box-shadow: $error-shadow;
+  }
+
+  .icon {
+    color: $error-color;
+  }
+}
+
+.error {
+  color: $error-color;
+  font-size: $font-size-small;
+  line-height: 1.35;
+}
+
+.disabled {
+  color: $disabled-color;
+
+  .uploadZone {
+    border-color: $disabled-bg;
+    background-color: $disabled-bg;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .icon {
+    color: $disabled-color;
+  }
+
+  .uploadZone input {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uploadZone,
+  .icon {
+    transition: none;
+  }
+}

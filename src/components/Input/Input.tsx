@@ -48,7 +48,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
     styles.input,
     error && styles.hasError,
     label && styles.hasLabel,
-    icon && iconPosition === "left" && styles.hasIconLeft,
+    Boolean(icon) && iconPosition === "left" && styles.hasIconLeft,
     disabled && styles.disabled,
     readOnly && styles.readOnly,
     className,

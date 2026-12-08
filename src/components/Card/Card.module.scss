@@ -1,0 +1,10 @@
+@use "../../styles/_variables" as *;
+
+.card {
+  padding: $spacing-lg;
+  border: 1px solid $secondary-border;
+  border-radius: $border-radius-medium;
+  background-color: $secondary-bg;
+  box-shadow: $shadow-small;
+  color: $secondary-color;
+}

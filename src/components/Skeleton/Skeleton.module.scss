@@ -1,0 +1,26 @@
+@use "../../styles/_variables" as *;
+
+.skeleton {
+  height: $spacing-lg;
+  border-radius: $border-radius-small;
+  background-color: $disabled-bg;
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+.circle {
+  width: $spacing-4xl;
+  height: $spacing-4xl;
+  border-radius: 50%;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

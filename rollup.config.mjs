@@ -35,7 +35,6 @@ const plugins = [
     declarationDir: "lib",
     declaration: true,
     exclude: [
-      "src/playground/**",
       "**/*.stories.tsx",
       "**/*.test.tsx",
       "**/__snapshots__/**",

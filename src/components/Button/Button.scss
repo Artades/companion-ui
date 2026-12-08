@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: $spacing-sm;
   border: 1px solid transparent;
   text-align: center;
   text-decoration: none;
@@ -93,18 +93,18 @@
 }
 
 .button--small {
-  padding: $padding-small;
+  padding: $padding-button-small;
   font-size: $font-size-small;
   border-radius: $border-radius-small;
 }
 
 .button--medium {
-  padding: $padding-medium;
+  padding: $padding-button-medium;
   font-size: $font-size-medium;
 }
 
 .button--large {
-  padding: $padding-large;
+  padding: $padding-button-large;
   font-size: $font-size-large;
   border-radius: $border-radius-large;
 }

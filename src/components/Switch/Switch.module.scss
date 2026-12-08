@@ -3,7 +3,7 @@
 .switch {
   display: inline-grid;
   grid-template-columns: minmax(0, 1fr) 40px;
-  gap: 8px;
+  gap: $spacing-sm;
   align-items: center;
   color: $secondary-color;
   font-family: $font-family;

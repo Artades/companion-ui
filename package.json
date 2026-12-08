@@ -7,6 +7,10 @@
   "module": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "style": "./lib/index.css",
+  "files": [
+    "lib",
+    "src/styles"
+  ],
   "sideEffects": [
     "**/*.css",
     "**/*.scss"
@@ -23,12 +27,10 @@
     "./styles/globals.scss": "./src/styles/globals.scss"
   },
   "scripts": {
-    "dev": "vite",
     "build": "npm run build:lib && npm run build:globals",
     "build:lib": "rollup -c",
     "build:globals": "sass src/styles/globals.scss lib/globals.css --style=compressed --no-source-map",
     "lint": "eslint .",
-    "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "jest",

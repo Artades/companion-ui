@@ -34,6 +34,10 @@ $success-color: #1f7a4d;
 $success-soft: #e7f6ee;
 $success-border: #b9dfc9;
 
+$info-color: #175cd3;
+$info-soft: #eff6ff;
+$info-border: #b2ccff;
+
 $warning-color: #9a5b13;
 $warning-soft: #fff3da;
 $warning-border: #f1cf8a;
@@ -52,9 +56,33 @@ $shadow-outline-hover: inset 0 0 0 1px rgba(37, 111, 104, 0.12);
 $shadow-outline-active: inset 0 0 0 1px rgba(37, 111, 104, 0.18);
 
 // Spacing
-$padding-small: 8px 16px;
-$padding-medium: 12px 24px;
-$padding-large: 16px 32px;
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 20px;
+$spacing-2xl: 24px;
+$spacing-3xl: 32px;
+$spacing-4xl: 48px;
+
+// Shared component padding
+$control-padding-block: 12px;
+$control-padding-inline: 14px;
+$control-action-space: 40px;
+$padding-control: $control-padding-block $control-padding-inline;
+$padding-control-with-action: $control-padding-block $control-action-space
+  $control-padding-block $control-padding-inline;
+$padding-control-label: 0 $spacing-xs;
+$padding-dialog-section: $spacing-lg $spacing-xl;
+
+$padding-button-small: $spacing-sm $spacing-lg;
+$padding-button-medium: $spacing-md $spacing-2xl;
+$padding-button-large: $spacing-lg $spacing-3xl;
+
+// Backward-compatible aliases
+$padding-small: $padding-button-small;
+$padding-medium: $padding-button-medium;
+$padding-large: $padding-button-large;
 
 // Sizes
 $font-size-small: 14px;

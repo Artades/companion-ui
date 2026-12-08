@@ -1,0 +1,123 @@
+@use "../../styles/_variables" as *;
+
+.datePicker {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  width: 100%;
+  color: $secondary-color;
+  font-family: $font-family;
+}
+
+.label {
+  font-size: $font-size-small;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid $secondary-border;
+  border-radius: $border-radius-medium;
+  background-color: $secondary-bg;
+  box-shadow: $shadow-small;
+  transition: $transition;
+}
+
+.control input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: $font-size-medium;
+  line-height: 1.2;
+  padding: $padding-control-with-action;
+  cursor: pointer;
+}
+
+.control input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  width: $control-action-space;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.icon {
+  position: absolute;
+  right: $control-padding-inline;
+  width: 20px;
+  height: 20px;
+  color: $disabled-color;
+  fill: none;
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  transition: $transition;
+}
+
+.datePicker:not(.disabled):not(.readOnly):not(.hasError) .control:hover {
+  border-color: $secondary-hover-border;
+  background-color: $secondary-hover;
+  box-shadow: $shadow-medium;
+}
+
+.control:focus-within {
+  border-color: $primary-color;
+  box-shadow: $focus-ring, $shadow-small;
+}
+
+.datePicker:focus-within .icon {
+  color: $primary-color;
+}
+
+.error {
+  color: $error-color;
+  font-size: $font-size-small;
+  line-height: 1.35;
+}
+
+.hasError .control {
+  border-color: $error-border;
+  box-shadow: $error-shadow;
+}
+
+.hasError .icon {
+  color: $error-color;
+}
+
+.readOnly .control {
+  background-color: $secondary-hover;
+}
+
+.readOnly input {
+  cursor: default;
+}
+
+.disabled {
+  color: $disabled-color;
+}
+
+.disabled .control {
+  border-color: $disabled-bg;
+  background-color: $disabled-bg;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.disabled input {
+  cursor: not-allowed;
+}
+
+.disabled .icon {
+  color: $disabled-color;
+}

@@ -1,0 +1,155 @@
+@use "../../styles/_variables" as *;
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  padding: $spacing-2xl;
+  background-color: rgba(15, 23, 42, 0.48);
+  place-items: center;
+  animation: overlay-in 160ms ease-out;
+}
+
+.modal {
+  display: flex;
+  width: min(100%, 560px);
+  max-height: min(720px, calc(100vh - 48px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid $secondary-border;
+  border-radius: $border-radius-large;
+  background-color: $secondary-bg;
+  box-shadow:
+    $shadow-medium,
+    0 20px 48px rgba(15, 23, 42, 0.18);
+  color: $secondary-color;
+  font-family: $font-family;
+  animation: modal-in 180ms ease-out;
+}
+
+.header {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  padding: $padding-dialog-section;
+  border-bottom: 1px solid $secondary-border;
+
+  h2 {
+    min-width: 0;
+    margin: 0;
+    font-size: $font-size-large;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+.close {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: $border-radius-medium;
+  background-color: transparent;
+  color: $disabled-color;
+  cursor: pointer;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  transition: $transition;
+
+  &:hover {
+    border-color: $secondary-border;
+    background-color: $secondary-hover;
+    color: $secondary-color;
+  }
+
+  &:active {
+    background-color: $secondary-active;
+  }
+
+  &:focus-visible {
+    box-shadow: $focus-ring;
+    outline: 0;
+  }
+}
+
+.content {
+  min-height: 0;
+  padding: $spacing-xl;
+  overflow-y: auto;
+  font-size: $font-size-medium;
+  line-height: 1.5;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-md;
+  padding: $padding-dialog-section;
+  border-top: 1px solid $secondary-border;
+  background-color: $secondary-hover;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    align-items: end;
+    padding: $spacing-md;
+  }
+
+  .modal {
+    max-height: calc(100vh - 24px);
+  }
+
+  .header,
+  .content,
+  .footer {
+    padding-right: $spacing-lg;
+    padding-left: $spacing-lg;
+  }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none;
+  }
+
+  .close {
+    transition: none;
+  }
+}

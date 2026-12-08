@@ -3,8 +3,8 @@
 .radio {
   display: inline-grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  gap: 8px;
-  align-items: start;
+  gap: $spacing-sm;
+  align-items: center;
   color: $secondary-color;
   cursor: pointer;
   font-family: $font-family;

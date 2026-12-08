@@ -9,7 +9,7 @@
 .titles {
   position: relative;
   display: flex;
-  gap: 4px;
+  gap: $spacing-xs;
   border-bottom: 1px solid $secondary-border;
 }
 
@@ -72,7 +72,7 @@
 
 
 .tabsBody {
-  padding: 20px 0;
+  padding: $spacing-xl 0;
   line-height: 1.5;
 
   &:focus-visible {

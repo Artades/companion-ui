@@ -25,7 +25,6 @@
     "lib",
     "node_modules",
     "src/_internal/**/*",
-    "src/playground/**/*",
     "**/*.stories.tsx",
     "**/*.test.tsx",
     "**/__snapshots__/**"

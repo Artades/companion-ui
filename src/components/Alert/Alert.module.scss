@@ -1,0 +1,121 @@
+@use "../../styles/_variables" as *;
+
+.alert {
+  display: grid;
+  gap: $spacing-xs;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: $border-radius-medium;
+  box-shadow: $shadow-small;
+  font-family: $font-family;
+  animation: alert-enter 160ms ease-out;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .heading {
+      font-size: $font-size-medium;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .close {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: $border-radius-medium;
+      background-color: transparent;
+      color: $disabled-color;
+      cursor: pointer;
+      transition: $transition;
+
+      svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-width: 1.5;
+      }
+
+      &:hover {
+        border-color: $secondary-border;
+        background-color: transparent;
+        color: $secondary-color;
+      }
+
+      &:active {
+        background-color: $secondary-active;
+      }
+
+      &:focus-visible {
+        box-shadow: $focus-ring;
+        outline: 0;
+      }
+    }
+  }
+}
+
+.content {
+  margin: 0;
+  color: $secondary-color;
+  font-size: $font-size-small;
+  line-height: 1.4;
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content > :last-child {
+  margin-bottom: 0;
+}
+
+.info {
+  border-color: $info-border;
+  background-color: $info-soft;
+  color: $info-color;
+}
+
+.success {
+  border-color: $success-border;
+  background-color: $success-soft;
+  color: $success-color;
+}
+
+.error {
+  border-color: $error-soft-border;
+  background-color: $error-soft;
+  color: $error-color;
+}
+
+.warning {
+  border-color: $warning-border;
+  background-color: $warning-soft;
+  color: $warning-color;
+}
+
+@keyframes alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert {
+    animation: none;
+  }
+}

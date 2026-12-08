@@ -1,0 +1,128 @@
+@use "../../styles/_variables" as *;
+
+.viewport {
+  position: fixed;
+  z-index: 1000;
+  right: $spacing-lg;
+  bottom: $spacing-lg;
+  display: grid;
+  width: min(380px, calc(100vw - 32px));
+  gap: $spacing-sm;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border: 1px solid $secondary-border;
+  border-radius: $border-radius-large;
+  background: $secondary-bg;
+  box-shadow: $shadow-medium;
+  color: $secondary-color;
+  font-family: $font-family;
+  pointer-events: auto;
+  animation: toast-enter 180ms ease-out;
+}
+
+.body {
+  display: grid;
+  min-width: 0;
+  gap: $spacing-xs;
+}
+
+.title {
+  color: inherit;
+  font-size: $font-size-small;
+  line-height: 1.35;
+}
+
+.description {
+  color: $secondary-color;
+  font-size: $font-size-small;
+  line-height: 1.4;
+}
+
+.close {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: $border-radius-medium;
+  background: transparent;
+  color: $disabled-color;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: $secondary-hover;
+    color: $secondary-color;
+  }
+
+  &:focus-visible {
+    box-shadow: $focus-ring;
+    outline: 0;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.7;
+  }
+}
+
+.info {
+  border-color: $info-border;
+  color: $info-color;
+}
+
+.success {
+  border-color: $success-border;
+  color: $success-color;
+}
+
+.warning {
+  border-color: $warning-border;
+  color: $warning-color;
+}
+
+.error {
+  border-color: $error-soft-border;
+  color: $error-color;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .viewport {
+    right: $spacing-md;
+    bottom: $spacing-md;
+    left: $spacing-md;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

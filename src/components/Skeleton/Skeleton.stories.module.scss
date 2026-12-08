@@ -1,0 +1,21 @@
+@use "../../styles/_variables" as *;
+
+.preview {
+  width: 200px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.lines {
+  display: grid;
+  gap: $spacing-sm;
+  width: 160px;
+}
+
+.shortLine {
+  width: 60%;
+}
